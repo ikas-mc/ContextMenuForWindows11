@@ -6,11 +6,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using Windows.System;
 
-namespace ContextMenuCustomApp.View.Win11ShellMenu
+namespace ContextMenuCustomApp.View.MenuExtensions
 {
-    public class Win11ShellMenuViewModel : BaseViewModel
+    public class MenuExtensionsViewModel : BaseViewModel
     {
-        private readonly Win11ShellMenuService _service = new();
+        private readonly MenuExtensionsService _service = new();
         private List<Win11ShellComItem> _allItems = new();
 
         public ObservableCollection<object> Items { get; } = new();
@@ -38,7 +38,7 @@ namespace ContextMenuCustomApp.View.Win11ShellMenu
                 foreach (var row in Items)
                     if (row is Win11ShellPackageRow) packageCount++;
 
-                Message = string.Format(AppContext.AppLang.Win11ShellMenuStatusLoaded, _allItems.Count, packageCount);
+                Message = string.Format(AppContext.AppLang.MenuExtensionsStatusLoaded, _allItems.Count, packageCount);
             });
         }
 
@@ -97,7 +97,7 @@ namespace ContextMenuCustomApp.View.Win11ShellMenu
                 }
                 catch (UnauthorizedAccessException)
                 {
-                    throw new InvalidOperationException(AppContext.AppLang.Win11ShellMenuStatusAdminRequired);
+                    throw new InvalidOperationException(AppContext.AppLang.MenuExtensionsStatusAdminRequired);
                 }
                 return Task.CompletedTask;
             });

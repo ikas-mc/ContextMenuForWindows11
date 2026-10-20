@@ -3,7 +3,7 @@ using ContextMenuCustomApp.View.Common;
 using ContextMenuCustomApp.View.Menu;
 using ContextMenuCustomApp.View.Setting;
 using ContextMenuCustomApp.View.Tip;
-using ContextMenuCustomApp.View.Win11ShellMenu;
+using ContextMenuCustomApp.View.MenuExtensions;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -66,7 +66,7 @@ namespace ContextMenuCustomApp
                         }
                         case "2":
                         {
-                            ShellFrame.Navigate(typeof(Win11ShellMenuPage));
+                            ShellFrame.Navigate(typeof(MenuExtensionsPage));
                             break;
                         }
                         case "3":

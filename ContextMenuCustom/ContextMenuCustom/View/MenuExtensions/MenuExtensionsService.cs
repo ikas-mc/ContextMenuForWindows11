@@ -8,9 +8,9 @@ using System.Xml.Linq;
 using Windows.Management.Deployment;
 using Windows.Storage.Streams;
 
-namespace ContextMenuCustomApp.View.Win11ShellMenu
+namespace ContextMenuCustomApp.View.MenuExtensions
 {
-    internal class Win11ShellMenuService
+    internal class MenuExtensionsService
     {
         private const string PackagedComRegistryKey = @"SOFTWARE\Classes\PackagedCom\Package";
         private const string BlockedRegistryKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked";

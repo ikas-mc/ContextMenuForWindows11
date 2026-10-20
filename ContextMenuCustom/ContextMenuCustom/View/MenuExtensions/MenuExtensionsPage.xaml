@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Page
-    x:Class="ContextMenuCustomApp.View.Win11ShellMenu.Win11ShellMenuPage"
+    x:Class="ContextMenuCustomApp.View.MenuExtensions.MenuExtensionsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:ContextMenuCustomApp.View.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:ContextMenuCustomApp.View.Win11ShellMenu"
+    xmlns:local="using:ContextMenuCustomApp.View.MenuExtensions"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:r="using:ContextMenuCustomApp"
     mc:Ignorable="d">
@@ -21,14 +21,14 @@
             x:Name="PackageContextFlyout">
             <MenuFlyoutItem
                 Click="OnOpenAppClicked"
-                Text="{x:Bind r:AppContext.AppLang.Win11ShellMenuOpenAppLabel}">
+                Text="{x:Bind r:AppContext.AppLang.MenuExtensionsOpenAppLabel}">
                 <MenuFlyoutItem.Icon>
                     <SymbolIcon Symbol="Play" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
             <MenuFlyoutItem
                 Click="OnOpenInstallFolderClicked"
-                Text="{x:Bind r:AppContext.AppLang.Win11ShellMenuOpenFolderLabel}">
+                Text="{x:Bind r:AppContext.AppLang.MenuExtensionsOpenFolderLabel}">
                 <MenuFlyoutItem.Icon>
                     <SymbolIcon Symbol="Folder" />
                 </MenuFlyoutItem.Icon>
@@ -41,7 +41,7 @@
             x:Name="ComItemContextFlyout">
             <MenuFlyoutItem
                 Click="OnComItemContextToggleClicked"
-                Text="{x:Bind r:AppContext.AppLang.Win11ShellMenuEnableLabel}">
+                Text="{x:Bind r:AppContext.AppLang.MenuExtensionsEnableLabel}">
                 <MenuFlyoutItem.Icon>
                     <FontIcon
                         FontFamily="Segoe Fluent Icons"
@@ -50,7 +50,7 @@
             </MenuFlyoutItem>
             <MenuFlyoutItem
                 Click="OnComItemContextToggleClicked"
-                Text="{x:Bind r:AppContext.AppLang.Win11ShellMenuDisableLabel}">
+                Text="{x:Bind r:AppContext.AppLang.MenuExtensionsDisableLabel}">
                 <MenuFlyoutItem.Icon>
                     <FontIcon
                         FontFamily="Segoe Fluent Icons"
@@ -168,7 +168,7 @@
         </Grid.RowDefinitions>
 
         <controls:PageHeader
-            Header="{x:Bind r:AppContext.AppLang.Win11ShellMenuTitle, Mode=OneWay}"
+            Header="{x:Bind r:AppContext.AppLang.MenuExtensionsTitle, Mode=OneWay}"
             ShowProgress="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
 
         <StackPanel
@@ -178,12 +178,12 @@
             Spacing="8">
             <TextBox
                 Width="320"
-                PlaceholderText="{x:Bind r:AppContext.AppLang.Win11ShellMenuFilterPlaceholder, Mode=OneWay}"
+                PlaceholderText="{x:Bind r:AppContext.AppLang.MenuExtensionsFilterPlaceholder, Mode=OneWay}"
                 Text="{x:Bind ViewModel.FilterText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             <Button
                 Margin="0,0,0,-1"
                 Click="OnRefreshClicked"
-                Content="{x:Bind r:AppContext.AppLang.Win11ShellMenuRefreshButton, Mode=OneWay}" />
+                Content="{x:Bind r:AppContext.AppLang.MenuExtensionsRefreshButton, Mode=OneWay}" />
         </StackPanel>
 
         <GridView

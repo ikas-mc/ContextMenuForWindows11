@@ -4,16 +4,16 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
 
-namespace ContextMenuCustomApp.View.Win11ShellMenu
+namespace ContextMenuCustomApp.View.MenuExtensions
 {
-    public sealed partial class Win11ShellMenuPage : Page
+    public sealed partial class MenuExtensionsPage : Page
     {
-        public Win11ShellMenuViewModel ViewModel { get; } = new Win11ShellMenuViewModel();
+        public MenuExtensionsViewModel ViewModel { get; } = new MenuExtensionsViewModel();
 
         private Win11ShellPackageRow? _rightTappedPackageRow;
         private Win11ShellComItem? _rightTappedComItem;
 
-        public Win11ShellMenuPage()
+        public MenuExtensionsPage()
         {
             InitializeComponent();
             this.RegisterMessageHandler(ViewModel);

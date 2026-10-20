@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using System;
 using Windows.Storage.Streams;
 
-namespace ContextMenuCustomApp.View.Win11ShellMenu
+namespace ContextMenuCustomApp.View.MenuExtensions
 {
     public static class AppLogoLoader
     {

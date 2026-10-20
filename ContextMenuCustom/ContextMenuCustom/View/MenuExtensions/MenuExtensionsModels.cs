@@ -3,7 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.Storage.Streams;
 
-namespace ContextMenuCustomApp.View.Win11ShellMenu
+namespace ContextMenuCustomApp.View.MenuExtensions
 {
     public partial class Win11ShellComItem : BaseModel
     {

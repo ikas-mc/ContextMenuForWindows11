@@ -3,6 +3,14 @@ namespace ContextMenuCustomApp.Common
     public partial class AppLang
     {
 
+        //menu editor
+        public string MenuEditorNotSaved { get; set; } = "Menu has not been saved";
+        public string MenuEditorNotSelected { get; set; } = "No menu selected";
+        public string MenuEditorDeleteConfirm { get; set; } = "Delete menu?";
+        public string MenuEditorCopyToClipboardSuccess { get; set; } = "Copied to clipboard successfully";
+        public string MenuEditorCopyFromClipboardSuccess { get; set; } = "Pasted from clipboard successfully";
+        public string MenuEditorClipboardTextEmpty { get; set; } = "Clipboard is empty";
+
         //shell nav
         public string ShellNavMenu { get; set; } = "Menus";
 
@@ -44,6 +52,8 @@ namespace ContextMenuCustomApp.Common
         public string SettingLanguagesImportTip { get; set; } = "Import Language";
         public string SettingLanguagesFolderOpenTip { get; set; } = "Open Languages Folder";
         public string SettingLanguagesEnableRtl { get; set; } = "Enable RTL";
+        public string SettingLanguagesFileFormatError { get; set; } = "Language file format is not JSON";
+        public string SettingLanguagesParseError { get; set; } = "Language file parse error: ";
 
         //setting data
         public string SettingDataGroup { get; set; } = "Data";
@@ -67,20 +77,20 @@ namespace ContextMenuCustomApp.Common
         public string UpdateTip2Content { get; set; } = "1. Restart explorer after update if no menu";
 
         //win11 shell menu
-        public string Win11ShellMenuNavLabel { get; set; } = "Manage";
-        public string Win11ShellMenuTitle { get; set; } = "Manage Context Menus";
-        public string Win11ShellMenuRefreshButton { get; set; } = "Refresh";
-        public string Win11ShellMenuFilterPlaceholder { get; set; } = "Filter by name, CLSID or package...";
-        public string Win11ShellMenuBlockLabel { get; set; } = "Block";
-        public string Win11ShellMenuBlockedOn { get; set; } = "Blocked";
-        public string Win11ShellMenuBlockedOff { get; set; } = "Enabled";
-        public string Win11ShellMenuStatusLoaded { get; set; } = "Loaded {0} item(s) from {1} package(s).";
-        public string Win11ShellMenuStatusLoadFailed { get; set; } = "Failed to load: {0}";
-        public string Win11ShellMenuStatusSetBlockedFailed { get; set; } = "Failed to update blocked state: {0}";
-        public string Win11ShellMenuStatusAdminRequired { get; set; } = "Administrator privileges are required to modify shell extension block state.";
-        public string Win11ShellMenuOpenAppLabel { get; set; } = "Open app";
-        public string Win11ShellMenuOpenFolderLabel { get; set; } = "Open install folder";
-        public string Win11ShellMenuEnableLabel { get; set; } = "Enable";
-        public string Win11ShellMenuDisableLabel { get; set; } = "Disable";
+        public string MenuExtensionsNavLabel { get; set; } = "Manage";
+        public string MenuExtensionsTitle { get; set; } = "Manage Context Menus";
+        public string MenuExtensionsRefreshButton { get; set; } = "Refresh";
+        public string MenuExtensionsFilterPlaceholder { get; set; } = "Filter by name, CLSID or package...";
+        public string MenuExtensionsBlockLabel { get; set; } = "Block";
+        public string MenuExtensionsBlockedOn { get; set; } = "Blocked";
+        public string MenuExtensionsBlockedOff { get; set; } = "Enabled";
+        public string MenuExtensionsStatusLoaded { get; set; } = "Loaded {0} item(s) from {1} package(s).";
+        public string MenuExtensionsStatusLoadFailed { get; set; } = "Failed to load: {0}";
+        public string MenuExtensionsStatusSetBlockedFailed { get; set; } = "Failed to update blocked state: {0}";
+        public string MenuExtensionsStatusAdminRequired { get; set; } = "Administrator privileges are required to modify shell extension block state.";
+        public string MenuExtensionsOpenAppLabel { get; set; } = "Open app";
+        public string MenuExtensionsOpenFolderLabel { get; set; } = "Open install folder";
+        public string MenuExtensionsEnableLabel { get; set; } = "Enable";
+        public string MenuExtensionsDisableLabel { get; set; } = "Disable";
     }
 }

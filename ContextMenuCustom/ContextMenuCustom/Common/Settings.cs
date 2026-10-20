@@ -13,8 +13,6 @@ namespace ContextMenuCustomApp.Common
             Default = new Settings();
         }
 
-
-
         public int PatchVersion
         {
             get => MainSettingDao.GetValue(nameof(PatchVersion), 0);

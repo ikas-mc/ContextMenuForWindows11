@@ -155,13 +155,13 @@
             </AppBarButton>
 
             <AppBarButton
-                x:Name="NavWin11ShellMenu"
+                x:Name="NavMenuExtensions"
                 Grid.Row="1"
                 HorizontalAlignment="Center"
                 Click="NavEntry_Click"
-                Label="{x:Bind r:AppContext.AppLang.Win11ShellMenuNavLabel}"
+                Label="{x:Bind r:AppContext.AppLang.MenuExtensionsNavLabel}"
                 Tag="2"
-                ToolTipService.ToolTip="{x:Bind r:AppContext.AppLang.Win11ShellMenuNavLabel}">
+                ToolTipService.ToolTip="{x:Bind r:AppContext.AppLang.MenuExtensionsNavLabel}">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE71D;" />
                 </AppBarButton.Icon>

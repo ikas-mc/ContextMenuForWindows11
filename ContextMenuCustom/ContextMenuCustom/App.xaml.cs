@@ -12,7 +12,6 @@ namespace ContextMenuCustom
         {
             ContextMenuCustomApp.AppContext.Init();
             InitializeComponent();
-            ContextMenuCustomApp.Patchs.Patch1.Run();
         }
 
         protected override void OnLaunched(LaunchActivatedEventArgs args)
