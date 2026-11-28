@@ -153,7 +153,7 @@ namespace ContextMenuCustomApp.View.Menu
             _ = Launcher.LaunchUriAsync(new Uri("https://github.com/ikas-mc/ContextMenuForWindows11/wiki"));
         }
 
-        private async void Refresh_Menu_Click(object sender, RoutedEventArgs e)
+        private async void Reset_Menu_Click(object sender, RoutedEventArgs e)
         {
             if (GetSeletedMenu(true, out MenuItem menuItem) && menuItem.File != null)
             {
@@ -163,7 +163,7 @@ namespace ContextMenuCustomApp.View.Menu
                     return;
                 }
 
-                if (hasChanges)
+                if (hasChanges == true)
                 {
                     var result = await Alert.ChooseAsync(_viewModel.AppLang.MenuResetConfirm, _viewModel.AppLang.CommonWarning, _viewModel.AppLang.CommonOk, _viewModel.AppLang.CommonCancel, ContentDialogButton.Close);
                     if (result)
