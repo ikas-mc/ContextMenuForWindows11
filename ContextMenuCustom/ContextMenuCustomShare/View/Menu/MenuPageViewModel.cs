@@ -90,7 +90,7 @@ namespace ContextMenuCustomApp.View.Menu
         {
             try
             {
-                return _menuService.CheckChangesAsync(menuItem)
+                return await _menuService.CheckChangesAsync(menuItem);
             }
             catch (Exception e)
             {

@@ -280,7 +280,7 @@
                     </AppBarButton>
 
                     <AppBarButton
-                        Click="Refresh_Menu_Click"
+                        Click="Reset_Menu_Click"
                         Icon="Refresh"
                         Label="{x:Bind _viewModel.AppLang.MenuCommandRefresh}"
                         ToolTipService.ToolTip="{x:Bind _viewModel.AppLang.MenuCommandRefreshTips}" />
