@@ -56,6 +56,8 @@ IFACEMETHODIMP CustomExplorerCommand::GetState(_In_opt_ IShellItemArray* selecti
 	m_enable_debug = winrt::unbox_value_or<bool>(ApplicationData::Current().LocalSettings().Values().Lookup(L"Custom_Menu_Enable_Debug"), false);
 	DEBUG_LOG(L"CustomExplorerCommand::GetState enableDebug={}, okToBeSlow={}", m_enable_debug, okToBeSlow);
 
+	m_commands.clear();
+
 	if (!okToBeSlow) {
 		*cmdState = ECS_DISABLED;
 		return E_PENDING;
@@ -332,6 +334,12 @@ void CustomExplorerCommand::ReadCommands(IShellItemArray* selection, bool multip
 		}
 	}
 
+	if (m_site) {
+		for (auto& command : m_commands) {
+			command->SetSite(m_site.get());
+		}
+	}
+
 	if (m_commands.size() > 1) {
 		std::ranges::sort(m_commands, [](auto&& l, auto&& r) {
 			return l->m_index < r->m_index;
@@ -343,9 +351,6 @@ void CustomExplorerCommand::ReadCommands(IShellItemArray* selection, bool multip
 
 IFACEMETHODIMP CustomExplorerCommand::Invoke(_In_opt_ IShellItemArray* selection, _In_opt_ IBindCtx* ctx) noexcept try {
 	if (m_commands.size() == 1) {
-		if (m_site) {
-			m_commands.at(0)->SetSite(m_site.get());
-		}
 		return m_commands.at(0)->Invoke(selection, ctx);
 	}
 

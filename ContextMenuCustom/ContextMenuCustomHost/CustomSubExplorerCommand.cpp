@@ -241,6 +241,23 @@ IFACEMETHODIMP CustomSubExplorerCommand::Invoke(_In_opt_ IShellItemArray* select
 		const auto path = PathHelper::getPath(selection);
 		DoInvoke(parent, path);
 	}
+	else if (m_site) {
+		DEBUG_LOG(L"CustomSubExplorerCommand::Invoke menu={}, path from site", _title);
+
+		wil::com_ptr_nothrow<IServiceProvider> serviceProvider;
+		if (SUCCEEDED(m_site.query_to(serviceProvider.put()))) {
+			wil::com_ptr_nothrow<IFolderView> folderView;
+			if (SUCCEEDED(serviceProvider->QueryService(SID_SFolderView, IID_PPV_ARGS(folderView.put())))) {
+				wil::com_ptr_nothrow<IShellItem> location;
+				if (SUCCEEDED(folderView->GetFolder(IID_PPV_ARGS(location.put())))) {
+					const auto path = PathHelper::getPath(location.get());
+					DEBUG_LOG(L"CustomSubExplorerCommand::Invoke menu={}, path from site={}", _title, path);
+
+					DoInvoke(parent, path);
+				}
+			}
+		}
+	}
 
 	return S_OK;
 }CATCH_RETURN();
